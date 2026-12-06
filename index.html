@@ -362,6 +362,13 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
 @media (max-width:1000px){.vid{flex-direction:column;justify-content:center}.vt{position:static;align-self:flex-end;margin:1.25rem clamp(1rem,4vw,2rem) 0 auto}}
 @media (prefers-reduced-motion:reduce){.vt summary::before{transition:none}}
 
+:root[data-theme="light"]{color-scheme:light}
+@media (min-width:861px){.search input{width:min(7rem,16vw)}.bar .wrap{gap:.75rem}.bar nav ul{gap:.8rem}}
+.bar .wrap{flex-wrap:wrap;gap:.75rem 1rem}.bar nav{order:3;flex-basis:100%}
+.search button[type=submit]{min-width:44px;min-height:40px;padding:.55rem .8rem}
+@media (min-width:861px){.search input{width:12rem}}
+.doc ul+p{margin-top:.9rem}
+
 </style>
 </head>
 <body>
@@ -373,16 +380,16 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
     <form class="search" id="search" role="search">
       <label class="sr" for="q">Suche</label>
       <input id="q" type="search" placeholder="Suchen" autocomplete="off">
-      <button type="submit">
+      <button type="submit" aria-label="Suchen" title="Suchen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <span>Suchen</span>
       </button>
       <button type="button" class="clear" id="s-clear" aria-label="Suche schließen" hidden>✕</button>
     </form>
     <button type="button" class="pausebtn" id="pause" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g id="ic-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path id="ic-play" d="M8 5v14l11-7z" hidden/></svg><span id="pause-t">Videos anhalten</span></button>
+    <button type="button" class="pausebtn" id="theme"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ic-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><g id="ic-sun" hidden fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg><span id="theme-t" lang="en">Darkmode</span></button>
   </div>
 </header>
 
@@ -529,41 +536,36 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
       <div><dt>Unternehmen</dt><dd>BioMirror GmbH</dd></div>
       <div><dt>Standort</dt><dd>Wien, Österreich</dd></div>
       <div><dt>Mitarbeitende</dt><dd>40</dd></div>
-      <div><dt>Geschäftsmodell</dt><dd>Lizenzierung von Software</dd></div>
+      <div><dt>Geschäftsmodell</dt><dd>Software-Lizenzen im Abonnement mit monatlicher oder jährlicher Laufzeit sowie projektbezogene Lizenzen für Forschung und Pharma</dd></div>
     </dl>
   </div></section>
   <section aria-labelledby="h-u-prod"><div class="wrap doc cols2">
     <div>
       <h2 id="h-u-prod">Unser Produkt</h2>
-      <p>BioMirror bildet Organe und Organsysteme eines Menschen als Digital Twin ab. Die Software stellt Werte in Echtzeit dar, berechnet Simulationen und zeigt, wie sich Ernährung, Belastung oder ein Wirkstoff auf das Modell auswirken.</p>
-      <ul>
-        <li>Überwachung und Therapieplanung für einzelne Patientinnen und Patienten</li>
-        <li>Test von Wirkstoffkandidaten an Organmodellen vor klinischen Studien</li>
-        <li>Persönlicher Digital Twin mit Warnung bei kritischen Schwellenwerten</li>
-        <li>Modelle für Herz, Lunge, Auge, Ohr, Gehirn, Leber, Magen, Niere und Darm</li>
-      </ul>
+      <p>BioMirror bildet die Organe und Organsysteme eines Menschen als Digital Twin ab. Die Software stellt Messwerte in Echtzeit dar, berechnet Simulationen und zeigt, wie sich Ernährung, körperliche Belastung oder ein Wirkstoff auf das Modell auswirken.</p>
+      <p>In der Medizin unterstützt BioMirror die Überwachung und Therapieplanung einzelner Patientinnen und Patienten. Forschung und Pharma können Wirkstoffkandidaten bereits vor klinischen Studien an Organmodellen testen, und Privatpersonen nutzen einen persönlichen Digital Twin, der sie bei kritischen Schwellenwerten warnt. Derzeit stehen Modelle für Herz, Lunge, Auge, Ohr, Gehirn, Leber, Magen, Niere und Darm zur Verfügung.</p>
     </div>
     <div>
       <h2>Zielgruppen und Geschäftsmodell</h2>
-      <p>Wir richten uns an Ärztinnen, Ärzte und Kliniken, an Forschung und Pharma sowie an Privatpersonen und Sportler.</p>
-      <p>Wir verkaufen keine Software, sondern räumen Nutzungsrechte ein. Die Lizenzarten, Laufzeiten und Preismodelle finden Sie unter <a href="#lizenzen">Lizenzen</a>, die Vertragsbedingungen unter <a href="#lizenzbedingungen">Lizenzbedingungen</a>.</p>
+      <p>Wir richten uns an Ärztinnen, Ärzte und Kliniken, an Forschung und Pharma sowie an Privatpersonen, Sportlerinnen und Sportler.</p>
+      <p>Unsere Software wird nicht verkauft. Jedoch räumen wir Ihnen Nutzungsrechte an dieser ein. Welche Lizenzarten, Laufzeiten und Preismodelle es gibt, ist unter <a href="#lizenzen">Lizenzen</a> beschrieben, die Vertragsbedingungen finden Sie unter <a href="#lizenzbedingungen">Lizenzbedingungen</a>.</p>
     </div>
   </div></section>
   <section aria-labelledby="h-u-marken"><div class="wrap">
     <div class="doc" style="max-width:46rem"><h2 id="h-u-marken">Unsere Marken</h2>
-    <p>BioMirror verwendet drei Markenformen. Die Wortmarke und die Wort-Bild-Marke gelten dabei als eine Form.</p></div>
+    <p>BioMirror verwendet drei Markenformen: den Namen „BioMirror“ als Wort- und Wort-Bild-Marke, die Bildmarke Doppelschleife und die Klangmarke „Spiegelklang“.</p></div>
     <div class="brands" style="margin-top:2rem">
       <article class="brand" aria-labelledby="b1">
         <div class="mk" role="img" aria-label="Wort-Bild-Marke BioMirror: weißes Symbol und Schriftzug auf dunkelblauem Grund"><img data-logo alt=""><span class="wm" aria-hidden="true">BioMirror<sup>®</sup></span></div>
         <h3 id="b1">Wort- und Wort-Bild-Marke „BioMirror“</h3>
         <p class="kind">Markenform 1 · Nizza-Klassen 9 (Software und elektronische Geräte), 42 (Wissenschaft, Technologie und Softwareentwicklung), 44 (Medizin und Pflege)</p>
-        <p><strong>Bedeutung:</strong> „Bio“ steht für das Leben, „Mirror“ für das Spiegelbild. Der Name beschreibt den Kern des Produkts: ein digitales Spiegelbild des Körpers.</p>
+        <p><strong>Bedeutung:</strong> Der Name verbindet „Bio“ für das Leben mit „Mirror“ für das Spiegelbild und beschreibt damit den Kern unseres Produkts, ein digitales Spiegelbild des menschlichen Körpers.</p>
       </article>
       <article class="brand" aria-labelledby="b2">
         <div class="mk big" role="img" aria-label="Bildmarke: weißes Symbol aus zwei ineinandergreifenden Schleifen auf dunkelblauem Grund"><img data-logo alt=""></div>
         <h3 id="b2">Bildmarke Doppelschleife</h3>
         <p class="kind">Markenform 2 · Nizza-Klassen 9 (Software und elektronische Geräte), 42 (Wissenschaft, Technologie und Softwareentwicklung), 44 (Medizin und Pflege)</p>
-        <p><strong>Bedeutung:</strong> Zwei gespiegelte Schleifen stehen für Mensch und digitalen Zwilling. Sie greifen ineinander, weil beide ständig Daten austauschen.</p>
+        <p><strong>Bedeutung:</strong> Die beiden gespiegelten Schleifen stehen für den Menschen und seinen digitalen Zwilling. Sie greifen ineinander, weil zwischen beiden laufend Daten ausgetauscht werden.</p>
       </article>
       <article class="brand" aria-labelledby="b3">
         <div class="mk" role="img" aria-label="Klangmarke, dargestellt als Klangsymbol">
@@ -571,8 +573,8 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
         <h3 id="b3">Klangmarke „Spiegelklang“</h3>
         <p class="kind">Markenform 3 · Nizza-Klassen 9 (Software und elektronische Geräte), 42 (Wissenschaft, Technologie und Softwareentwicklung)</p>
         <audio controls preload="none" id="hoer" aria-label="Hörprobe der Klangmarke, 5 Sekunden"></audio>
-        <p><strong>Beschreibung:</strong> Fünf weiche Synthesizer-Töne, die sich spiegeln: D4, A4, Fis5, A4, D4. Alle Töne gehören zum D-Dur-Dreiklang. Die Melodie steigt auf, verweilt auf dem höchsten Ton Fis5 und kehrt spiegelbildlich zurück. Der Anschlag ist leicht hell, sonst fast reine Töne, ohne Echo und Nachhall. Dauer 5 Sekunden.</p>
-        <p><strong>Bedeutung:</strong> Die Melodie ist ein Spiegelbild ihrer selbst, so wie der Digital Twin das Spiegelbild des Körpers ist. Sie ist ruhig und offen und soll beim Öffnen der Software ertönen.</p>
+        <p><strong>Beschreibung:</strong> Die Klangmarke besteht aus fünf weichen Synthesizer-Tönen in der Folge D4, A4, Fis5, A4, D4, die alle zum D-Dur-Dreiklang gehören. Die Melodie steigt auf, verweilt auf dem höchsten Ton Fis5 und kehrt anschließend spiegelbildlich zurück. Die Töne sind nahezu rein, haben einen leicht hellen Anschlag und klingen ohne Echo oder Nachhall. Die Klangmarke dauert fünf Sekunden.</p>
+        <p><strong>Bedeutung:</strong> Die Melodie ist ein Spiegelbild ihrer selbst, so wie der Digital Twin ein Spiegelbild des Körpers ist. Sie wirkt ruhig und offen und erklingt beim Start der Software.</p>
       </article>
     </div>
   </div></section>
@@ -606,7 +608,7 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
 </div>
 
 <div class="view pg" id="v-impressum" hidden>
-  <div class="wrap pagehead"><h1>Impressum</h1><p>Angaben nach dem E-Commerce-Gesetz, dem Unternehmensgesetzbuch und dem Mediengesetz.</p></div>
+  <div class="wrap pagehead"><h1>Impressum</h1></div>
   <section aria-label="Impressum"><div class="wrap doc">
     <h2>Medieninhaber, Herausgeber und Diensteanbieter</h2>
     <dl>
@@ -615,7 +617,7 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
       <dt>Unternehmensgegenstand</dt><dd>Entwicklung und Lizenzierung von Software für digitale Zwillinge im Gesundheitswesen</dd>
       <dt>Firmenbuch</dt><dd>FN 913482 t, Handelsgericht Wien</dd>
       <dt>UID-Nummer</dt><dd>ATU67412589</dd>
-      <dt>Aufsichtsbehörde</dt><dd>Magistratisches Bezirksamt für den 1. Bezirk</dd>
+      <dt>Aufsichtsbehörde</dt><dd>Magistratisches Bezirksamt für den 1. und 8. Bezirk</dd>
       <dt>Kammer</dt><dd>Wirtschaftskammer Wien, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie</dd>
       <dt>Berufsrecht</dt><dd>Gewerbeordnung, abrufbar unter <a href="https://www.ris.bka.gv.at">www.ris.bka.gv.at</a></dd>
       <dt>Telefon</dt><dd>+43 1 000 00 00</dd>
@@ -625,108 +627,122 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
 </div>
 
 <div class="view pg" id="v-datenschutz" hidden>
-  <div class="wrap pagehead"><h1>Datenschutzerklärung</h1><p>Hier erfahren Sie, welche personenbezogenen Daten wir beim Besuch dieser Website verarbeiten. Stand: 5. Dezember 2026.</p></div>
+  <div class="wrap pagehead"><h1>Datenschutzerklärung</h1></div>
   <section aria-label="Datenschutzerklärung"><div class="wrap doc">
-    <h2>1. Verantwortliche</h2>
-    <p>BioMirror GmbH, Kerzengießergasse 9, 1010 Wien, <a href="mailto:office@biomirror.at">office@biomirror.at</a>. Kontakt der Datenschutzbeauftragten: <a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a>.</p>
-    <h2>2. Welche Daten wir wofür verarbeiten</h2>
-    <p>Wir erheben die Daten direkt bei Ihnen, außer beim Besuch der Website: Dort fallen IP-Adresse und Zugriffsdaten automatisch an. Wo wir uns auf unser berechtigtes Interesse stützen, geht es um den sicheren Betrieb der Website und die Beantwortung von Anfragen.</p>
-    <div class="tw" tabindex="0" role="region" aria-label="Tabelle der Verarbeitungen"><table class="tbl">
-      <caption class="sr">Verarbeitungen, Zwecke, Rechtsgrundlagen und Speicherdauer</caption>
-      <thead><tr><th scope="col">Vorgang</th><th scope="col">Daten</th><th scope="col">Zweck und Rechtsgrundlage</th><th scope="col">Speicherdauer</th></tr></thead>
-      <tbody>
-      <tr><th scope="row">Besuch der Website</th><td>IP-Adresse, Datum, Uhrzeit, aufgerufene Seite, Browser</td><td>Auslieferung und Sicherheit der Seite, auf Grundlage unseres berechtigten Interesses</td><td>So lange, wie unser Hosting-Anbieter die Daten für die Sicherheit der Website braucht</td></tr>
-      <tr><th scope="row">Kontaktformular</th><td>Name, E-Mail-Adresse, Betreff, Nachricht</td><td>Beantwortung Ihrer Nachricht und Vorbereitung eines Lizenzvertrags, auf Ihren Wunsch zur Vorbereitung eines Vertrags oder auf Grundlage unseres berechtigten Interesses</td><td>Bis zum Abschluss der Anfrage; bei Vertragsabschluss nach den gesetzlichen Aufbewahrungsfristen</td></tr>
-      <tr><th scope="row">Cookie-Auswahl</th><td>Ihre Entscheidung und deren Zeitpunkt (Local Storage Ihres Browsers)</td><td>Speichern Ihrer Auswahl, damit die Abfrage nicht bei jedem Besuch erscheint, auf Grundlage unseres berechtigten Interesses</td><td>Bis zum Widerruf oder bis Sie die Browserdaten löschen</td></tr>
-      <tr><th scope="row">Reichweitenmessung</th><td>Aufgerufene Seite. Ihr Browser sendet beim Aufruf einen Zählimpuls an unseren Server. Wir speichern dabei weder Ihre IP-Adresse noch eine Kennung.</td><td>Erkennen, welche Seiten genutzt werden. Nur mit Ihrer Einwilligung</td><td>Wir speichern nur Summen je Seite, ohne Bezug zu Ihnen. Der Zwischenspeicher in Ihrem Browser bleibt bis zum Widerruf oder bis Sie die Browserdaten löschen.</td></tr>
-      </tbody></table></div>
-    <h2>3. Cookies und ähnliche Technologien</h2>
-    <p>Nach dem Telekommunikationsgesetz brauchen wir Ihre Einwilligung, wenn wir Informationen auf Ihrem Gerät speichern oder auslesen. Ausgenommen ist, was technisch notwendig ist. Wir setzen Folgendes ein:</p>
-    <div class="tw" tabindex="0" role="region" aria-label="Tabelle der Cookies und ähnlichen Technologien"><table class="tbl">
-      <caption class="sr">Cookies und ähnliche Technologien mit Anbieter, Zweck, Kategorie und Speicherdauer</caption>
-      <thead><tr><th scope="col">Name</th><th scope="col">Anbieter</th><th scope="col">Zweck</th><th scope="col">Kategorie</th><th scope="col">Dauer</th></tr></thead>
-      <tbody>
-      <tr><th scope="row">bm-consent (Local Storage)</th><td>BioMirror GmbH</td><td>Merkt Ihre Cookie-Auswahl</td><td>Notwendig, keine Einwilligung nötig</td><td>Bis zum Widerruf oder bis Sie die Browserdaten löschen</td></tr>
-      <tr><th scope="row">bm-stats (Local Storage)</th><td>BioMirror GmbH</td><td>Zwischenspeicher für die Seitenzähler der Reichweitenmessung</td><td>Einwilligung</td><td>Bis zum Widerruf oder bis Sie die Browserdaten löschen</td></tr>
-      </tbody></table></div>
-    <p>Wir verwenden kein Device Fingerprinting und kein Profiling. Die Reichweitenmessung ist ausgeschaltet, bis Sie zustimmen. Ihre Auswahl können Sie jederzeit ändern oder widerrufen, sie gilt sofort. Schriften laden wir nicht von Dritten, die Seite nutzt die Systemschrift Ihres Geräts.</p>
+    <h2>Wer ist für die Datenverarbeitung verantwortlich?</h2>
+    <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>BioMirror GmbH<br>Kerzengießergasse 9<br>1010 Wien<br>Tel: +43 1 000 00 00<br><a href="mailto:office@biomirror.at">office@biomirror.at</a></p>
+    <p>Unsere Datenschutzbeauftragten erreichen Sie unter:<br><a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a></p>
+    <h2>Welche Daten verarbeiten wir und woher stammen sie?</h2>
+    <p>Wir verarbeiten ausschließlich Daten, die wir direkt von Ihnen oder von Ihrem Browser erhalten. Dabei handelt es sich um:</p>
+    <ul>
+      <li>technische Zugriffsdaten beim Aufruf der Website: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite sowie den verwendeten Browser</li>
+      <li>Name, E-Mail-Adresse, Betreff und Nachricht, wenn Sie das Kontaktformular nutzen</li>
+      <li>Ihre Auswahl im Cookie-Banner und den Zeitpunkt dieser Auswahl</li>
+      <li>Seitenaufrufe für die Reichweitenmessung, sofern Sie eingewilligt haben</li>
+    </ul>
+    <h2>Zu welchen Zwecken und auf welcher Grundlage verarbeiten wir Ihre Daten?</h2>
+    <h3>Besuch der Website</h3>
+    <p>Die technischen Zugriffsdaten übermittelt Ihr Browser bei jedem Aufruf automatisch. Wir benötigen sie, um die Website auszuliefern und Angriffe zu erkennen.</p>
+    <p>Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb der Website.</p>
+    <h3>Kontaktformular</h3>
+    <p>Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage. Betrifft die Anfrage eine Lizenz, nutzen wir sie auch zur Vorbereitung des Vertrags. Bitte übermitteln Sie über das Formular keine Gesundheitsdaten.</p>
+    <p>Rechtsgrundlage ist bei Lizenzanfragen die Vorbereitung eines Vertrags auf Ihre Anfrage, bei allen anderen Anfragen unser berechtigtes Interesse, Ihnen zu antworten.</p>
+    <h3>Reichweitenmessung</h3>
+    <p>Mit Ihrer Einwilligung erfassen wir, welche Seiten wie oft aufgerufen werden. Dazu sendet Ihr Browser bei jedem Seitenaufruf einen Zählimpuls an unseren Server. IP-Adressen oder Kennungen speichern wir dabei nicht. Ausgewertet wird nur die Anzahl der Aufrufe je Seite.</p>
+    <p>Rechtsgrundlage ist Ihre Einwilligung. Ohne Einwilligung bleibt die Reichweitenmessung deaktiviert.</p>
+    <h2>Verwenden wir Cookies?</h2>
+    <p>Ja, wir verwenden zwei eigene Cookies. Cookies von Drittanbietern setzen wir nicht ein. Nach dem Telekommunikationsgesetz ist für Cookies Ihre Einwilligung erforderlich, sofern sie nicht technisch notwendig sind.</p>
+    <ul>
+      <li><strong>bm-consent</strong> speichert Ihre Auswahl im Cookie-Banner und den Zeitpunkt dieser Auswahl. Dadurch müssen wir Sie nicht bei jedem Besuch erneut fragen und können Ihre Einwilligung nachweisen. Dieses Cookie ist technisch notwendig und erfordert keine Einwilligung. Rechtsgrundlage ist unser berechtigtes Interesse, Ihre Auswahl zu speichern und nachweisen zu können.</li>
+      <li><strong>bm-stats</strong> wird nur gesetzt, wenn Sie in die Reichweitenmessung einwilligen. Darin speichert Ihr Browser die Seitenaufrufe, bis diese an unseren Server übermittelt werden.</li>
+    </ul>
+    <p>Fingerprinting setzen wir nicht ein, und Schriftarten laden wir nicht von fremden Servern. Ihre Auswahl können Sie jederzeit ändern:</p>
     <p><button type="button" class="btn small" data-cc-open>Cookie-Einstellungen öffnen</button></p>
-    <h2>4. Empfänger und Drittländer</h2>
-    <p>Empfänger ist unser Hosting-Anbieter. Er verarbeitet Ihre IP-Adresse und die Zugriffsdaten in unserem Auftrag und nach unseren Weisungen, um die Website auszuliefern und zu schützen. Der Hosting-Anbieter hat seinen Sitz in den USA. Die Übermittlung dorthin stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework und ergänzend auf die Standardvertragsklauseln der EU-Kommission. Andere Empfänger außerhalb der EU gibt es nicht.</p>
-    <h2>5. Gesundheitsdaten</h2>
-    <p>Auf dieser Website verarbeiten wir keine Gesundheitsdaten. Bitte schreiben Sie auch im Kontaktformular keine Gesundheitsdaten. Die Datenverarbeitung in der Software selbst ist nicht Gegenstand dieser Erklärung.</p>
-    <h2>6. Automatisierte Entscheidungen</h2>
-    <p>Wir treffen auf dieser Website keine Entscheidungen über Sie, die ausschließlich automatisiert erfolgen und rechtliche Wirkung für Sie haben.</p>
-    <h2>7. Ihre Rechte</h2>
-    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, die Rechtmäßigkeit der bisherigen Verarbeitung bleibt davon unberührt. Schreiben Sie dazu an <a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a>.</p>
-    <p>Wir beantworten Anträge innerhalb eines Monats und kostenlos. Bei hoher Komplexität kann die Frist auf drei Monate verlängert werden.</p>
-    <p>Wenn Sie mit unserem Umgang mit Ihren Daten nicht zufrieden sind, haben Sie ein Beschwerderecht bei Ihrer zuständigen Aufsichtsbehörde. In Österreich ist das die Datenschutzbehörde.</p>
-    <h2>8. Pflicht zur Bereitstellung</h2>
-    <p>Sie müssen keine Daten angeben. Ohne Name und E-Mail-Adresse können wir Ihre Nachricht oder Anfrage aber nicht beantworten.</p>
+    <h2>Wer erhält Ihre Daten?</h2>
+    <p>Nachrichten aus dem Kontaktformular erhalten nur jene Mitarbeiterinnen und Mitarbeiter, die Ihre Anfrage bearbeiten. An Dritte geben wir sie nicht weiter.</p>
+    <p>Unsere Website wird bei einem Hosting-Anbieter betrieben. Dieser verarbeitet IP-Adressen und Zugriffsdaten als Auftragsverarbeiter ausschließlich in unserem Auftrag und nach unseren Weisungen, um die Website auszuliefern und zu schützen.</p>
+    <h2>Werden Ihre Daten außerhalb der EU verarbeitet?</h2>
+    <p>Ja. Unser Hosting-Anbieter hat seinen Sitz in den USA. Für die Übermittlung dorthin besteht ein Angemessenheitsbeschluss der EU-Kommission, das EU-US Data Privacy Framework. Zusätzlich haben wir die Standardvertragsklauseln der EU-Kommission vereinbart. Eine Kopie davon senden wir Ihnen auf Anfrage an <a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a> zu. Weitere Empfänger außerhalb der EU gibt es nicht.</p>
+    <h2>Wie lange speichern wir Ihre Daten?</h2>
+    <ul>
+      <li><strong>Zugriffsdaten:</strong> bei unserem Hosting-Anbieter, solange sie für die Sicherheit der Website erforderlich sind.</li>
+      <li><strong>Kontaktformular:</strong> bis Ihre Anfrage erledigt ist. Kommt ein Vertrag zustande, bewahren wir die Daten aufgrund steuerrechtlicher Pflichten in der Regel sieben Jahre auf.</li>
+      <li><strong>bm-consent:</strong> zwölf Monate. Danach fragen wir Sie erneut nach Ihrer Auswahl.</li>
+      <li><strong>bm-stats:</strong> bis Sie den Browser schließen oder Ihre Einwilligung widerrufen. Von der Reichweitenmessung bleibt nur die Gesamtzahl der Aufrufe je Seite, ohne Bezug zu Ihrer Person.</li>
+    </ul>
+    <h2>Verarbeiten wir Gesundheitsdaten?</h2>
+    <p>Nein, nicht über diese Website. Die Datenverarbeitung in unserer Software ist nicht Gegenstand dieser Datenschutzerklärung.</p>
+    <h2>Gibt es automatisierte Entscheidungen oder Profiling?</h2>
+    <p>Nein. Auf dieser Website gibt es weder Profiling noch automatisierte Entscheidungen, die Ihnen gegenüber rechtliche Wirkung haben.</p>
+    <h2>Welche Rechte haben Sie?</h2>
+    <p>Sie haben das Recht auf Auskunft über Ihre Daten sowie auf Berichtigung, Löschung und Einschränkung der Verarbeitung. Außerdem haben Sie das Recht auf Datenübertragbarkeit und auf Widerspruch. Eine erteilte Einwilligung können Sie jederzeit widerrufen. Der Widerruf gilt ab diesem Zeitpunkt, die bis dahin erfolgte Verarbeitung bleibt rechtmäßig. Ihre Anfragen richten Sie bitte an <a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a>.</p>
+    <p><strong>Widerspruch:</strong> Soweit wir uns auf unser berechtigtes Interesse stützen, können Sie jederzeit widersprechen, wenn sich dafür Gründe aus Ihrer besonderen Situation ergeben. Richten Sie Ihren Widerspruch bitte ebenfalls an <a href="mailto:datenschutz@biomirror.at">datenschutz@biomirror.at</a>.</p>
+    <p>Wir beantworten Ihre Anfrage kostenlos innerhalb eines Monats. Bei sehr aufwendigen Anfragen kann sich diese Frist auf bis zu drei Monate verlängern. Darüber informieren wir Sie innerhalb des ersten Monats.</p>
+    <h2>Wo können Sie sich beschweren?</h2>
+    <p>Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren. In Österreich ist das die Datenschutzbehörde:<br>Barichgasse 40–42, 1030 Wien<br>Tel: +43 1 52 152-0<br><a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a><br><a href="https://www.dsb.gv.at">www.dsb.gv.at</a></p>
+    <h2>Müssen Sie uns Daten bereitstellen?</h2>
+    <p>Nein, die Angabe ist freiwillig. Ohne Namen und E-Mail-Adresse können wir Ihre Anfrage jedoch nicht beantworten.</p>
   </div></section>
 </div>
 
 <div class="view pg" id="v-lizenzbedingungen" hidden>
-  <div class="wrap pagehead"><h1>Lizenzbedingungen</h1><p>Diese Bedingungen gelten für jeden Lizenzvertrag über BioMirror-Software. Stand: 5. Dezember 2026.</p></div>
+  <div class="wrap pagehead"><h1>Lizenzbedingungen</h1></div>
   <section aria-label="Lizenzbedingungen"><div class="wrap doc">
     <h2>1. Gegenstand</h2>
-    <p>BioMirror räumt Ihnen ein Recht ein, die lizenzierten Digital-Twin-Module nach diesen Bedingungen zu nutzen. Die Software wird nicht verkauft. Eigentum und alle Rechte an der Software bleiben bei BioMirror.</p>
+    <p>BioMirror räumt Ihnen nach diesen Bedingungen das Recht ein, die lizenzierten Digital-Twin-Module zu nutzen. Die Software wird dabei nicht verkauft, das Eigentum und alle Rechte an ihr bleiben bei BioMirror.</p>
     <h2>2. Was Sie mit der Lizenz erwerben</h2>
-    <ul>
-      <li>Ein <strong>nicht ausschließliches</strong> Recht, die lizenzierten Module für den vereinbarten Zweck zu nutzen.</li>
-      <li>Das Recht, die Software auf Ihren Geräten zu installieren oder über unseren Dienst zu verwenden. Es gilt für die vereinbarte Laufzeit und den vereinbarten Nutzerkreis.</li>
-      <li>Das Recht, die damit erzeugten Ergebnisse (z. B. Simulationsberichte) für den vereinbarten Zweck zu verwenden und aufzubewahren.</li>
-      <li>Das Recht, die Software zu vervielfältigen, soweit das für die bestimmungsgemäße Nutzung notwendig ist.</li>
-      <li>Das Recht, eine Sicherungskopie anzufertigen und die Funktionsweise der Software zu beobachten, zu untersuchen und zu testen.</li>
-    </ul>
+    <p>Mit der Lizenz erwerben Sie das <strong>nicht ausschließliche</strong> Recht, die lizenzierten Module für den vereinbarten Zweck zu nutzen. Für die vereinbarte Laufzeit und den vereinbarten Nutzerkreis dürfen Sie die Software auf Ihren Geräten installieren oder über unseren Dienst verwenden. Die damit erzeugten Ergebnisse, etwa Simulationsberichte, dürfen Sie für denselben Zweck verwenden und aufbewahren.</p>
+    <p>Sie dürfen die Software außerdem vervielfältigen, soweit dies für ihre bestimmungsgemäße Nutzung notwendig ist. Ebenso dürfen Sie eine Sicherungskopie anfertigen und die Funktionsweise der Software beobachten, untersuchen und testen.</p>
     <h2>3. Was bei BioMirror bleibt</h2>
-    <ul>
-      <li>Alle Werknutzungsrechte an Software, Modellen, Dokumentation und Oberfläche.</li>
-      <li>Die Marken BioMirror, die Bildmarke und die Klangmarke. Die Lizenz gibt kein Recht, sie zu verwenden.</li>
-      <li>Das Recht, die Software weiterzuentwickeln und weiteren Kunden zu lizenzieren.</li>
-      <li>Der Quellcode. Sie erhalten keinen Zugang dazu.</li>
-    </ul>
+    <p>Alle Werknutzungsrechte an der Software, den Modellen, der Dokumentation und der Benutzeroberfläche verbleiben bei BioMirror. Dasselbe gilt für die Marke „BioMirror“, die Bildmarke und die Klangmarke, deren Verwendung die Lizenz nicht erlaubt. BioMirror behält zudem das Recht, die Software weiterzuentwickeln und weiteren Kunden zu lizenzieren. Einen Zugang zum Quellcode erhalten Sie nicht.</p>
     <h2>4. Was nicht erlaubt ist</h2>
-    <ul>
-      <li>Die Lizenz weiterzugeben, zu verkaufen, zu vermieten oder Dritten in Unterlizenz zu überlassen. Sie gilt nur für Sie.</li>
-      <li>Die Software zurückzuentwickeln, zu dekompilieren oder zu verändern, außer das Gesetz erlaubt es ausdrücklich, etwa um Fehler zu beheben oder die Software mit anderen Programmen zusammenarbeiten zu lassen.</li>
-      <li>Technische Schutzmaßnahmen zu umgehen oder Lizenzhinweise zu entfernen.</li>
-    </ul>
+    <p>Die Lizenz gilt nur für Sie. Sie dürfen sie daher weder weitergeben, verkaufen oder vermieten noch Dritten in Unterlizenz überlassen. Ebenso ist es nicht gestattet, die Software zurückzuentwickeln, zu dekompilieren oder zu verändern, es sei denn, das Gesetz erlaubt dies ausdrücklich, etwa um Fehler zu beheben oder die Software mit anderen Programmen zusammenarbeiten zu lassen. Technische Schutzmaßnahmen dürfen nicht umgangen und Lizenzhinweise nicht entfernt werden.</p>
     <h2>5. Laufzeit und Entgelt</h2>
-    <p>Laufzeit, Entgelt und Zahlungsweise stehen im jeweiligen Angebot. Die Preismodelle sind je Zielgruppe unter <a href="#lizenzen">Lizenzen</a> beschrieben.</p>
+    <p>Laufzeit, Entgelt und Zahlungsweise ergeben sich aus dem jeweiligen Angebot. Einen Überblick über die Preismodelle für die einzelnen Zielgruppen finden Sie unter <a href="#lizenzen">Lizenzen</a>.</p>
     <h2>6. Haftung</h2>
-    <p>Wir haften unbeschränkt für Vorsatz und für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit. Diese Haftung können wir nicht ausschließen.</p>
-    <p>Für leichte Fahrlässigkeit haften wir nicht, auch nicht für entgangenen Gewinn und mittelbare Schäden. Das gilt nicht für Personenschäden. Für grobe Fahrlässigkeit haften wir immer.</p>
-    <p>BioMirror ist ein Hilfsmittel. Die Ergebnisse der Software sind Simulationen und ersetzen keine ärztliche Diagnose oder Behandlung. Medizinische Entscheidungen dürfen nicht allein auf Grundlage der Ergebnisse getroffen werden, sondern nur nach Prüfung durch eine fachlich qualifizierte Person. Die Verantwortung dafür liegt bei der behandelnden Person.</p>
+    <p>Für Vorsatz sowie für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit haften wir unbeschränkt. Für grobe Fahrlässigkeit haften wir in jedem Fall. Für leichte Fahrlässigkeit haften wir nicht, auch nicht für entgangenen Gewinn und mittelbare Schäden. Dieser Ausschluss gilt jedoch nicht für Personenschäden.</p>
+    <p>BioMirror ist ein Hilfsmittel. Die Ergebnisse der Software beruhen auf Simulationen und ersetzen keine ärztliche Diagnose oder Behandlung. Medizinische Entscheidungen dürfen daher nicht allein auf diese Ergebnisse gestützt werden, sondern erst nach Prüfung durch eine fachlich qualifizierte Person. Die Verantwortung für die Entscheidung trägt die behandelnde Person.</p>
   </div></section>
 </div>
 
 <div class="view pg" id="v-barrierefreiheit" hidden>
-  <div class="wrap pagehead"><h1>Erklärung zur Barrierefreiheit</h1><p>BioMirror will, dass alle Menschen diese Website nutzen können. Stand: 5. Dezember 2026.</p></div>
+  <div class="wrap pagehead"><h1>Erklärung zur Barrierefreiheit</h1></div>
   <section aria-label="Barrierefreiheitserklärung"><div class="wrap doc">
     <h2>Geltung</h2>
-    <p>Diese Erklärung gilt für die Website von BioMirror. Wir erklären hier nach dem Barrierefreiheitsgesetz, wie die Website die Anforderungen an die Barrierefreiheit erfüllt. Maßstab sind die Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA und die Norm EN 301 549.</p>
+    <p>Diese Erklärung gilt für die Website von BioMirror. Wir erklären hier nach dem Barrierefreiheitsgesetz, wie die Website die Anforderungen an die Barrierefreiheit erfüllt. Maßstab sind die Web Content Accessibility Guidelines (WCAG) 2.2 auf Stufe AA, auf denen auch die europäische Norm EN 301 549 aufbaut.</p>
+    <h2>Unser Angebot auf dieser Website</h2>
+    <p>Wir informieren hier über unsere Digital-Twin-Software und die Lizenzen für Ärztinnen, Ärzte und Kliniken, für Forschung und Pharma sowie für Privatpersonen, Sportlerinnen und Sportler. Sie wählen auf der Seite „Lizenzen“ ein Angebot und klicken auf „Lizenz anfragen“. Dann öffnet sich das Kontaktformular mit ausgefülltem Betreff. Danach schicken wir Ihnen ein Angebot. Vor dem Abschluss bestätigen Sie die Lizenzbedingungen. Eine Zahlung auf der Website gibt es nicht.</p>
+    <h2>So ist die Website barrierefrei</h2>
+    <ul>
+      <li>Alles ist mit der Tastatur bedienbar, der Fokus ist immer sichtbar, und ein Sprunglink führt direkt zum Inhalt.</li>
+      <li>Text und Bedienelemente haben ausreichend Kontrast, im hellen und im dunklen Farbschema. Sie können es oben im Kopfbereich mit dem Schalter „Darkmode“ beziehungsweise „Lightmode“ umschalten, sonst richtet es sich nach der Einstellung Ihres Geräts.</li>
+      <li>Die Schrift lässt sich auf 200 Prozent vergrößern, und die Seite passt sich schmalen Bildschirmen an.</li>
+      <li>Die Hintergrundvideos haben keinen Ton und lassen sich mit „Videos anhalten“ stoppen. Zu jedem Video gibt es eine Textbeschreibung. Ist in Ihrem System „Bewegung reduzieren“ eingestellt, starten sie nicht von selbst.</li>
+      <li>Formularfelder sind beschriftet, Fehler werden benannt und gesammelt angezeigt.</li>
+      <li>Jede Seite hat einen eindeutigen Titel und eine klare Überschriftenstruktur.</li>
+    </ul>
     <h2>Stand der Vereinbarkeit</h2>
     <p>Die Website ist nach unserer Selbstbewertung <strong>vollständig</strong> mit WCAG 2.2 AA vereinbar.</p>
     <h2>Nicht barrierefreie Inhalte</h2>
     <p>Uns sind keine nicht barrierefreien Inhalte bekannt.</p>
     <h2>Erstellung dieser Erklärung</h2>
-    <p>Diese Erklärung wurde am 5. Dezember 2026 erstellt. Grundlage ist eine Selbstbewertung durch BioMirror am selben Tag. Sie umfasste:</p>
+    <p>Diese Erklärung wurde am 6. Dezember 2026 erstellt. Grundlage ist eine Selbstbewertung durch BioMirror am selben Tag. Sie umfasste:</p>
     <ul>
       <li>Bedienung aller Seiten nur mit der Tastatur, einschließlich Sprunglink, Menü, Suche, Formulare und Cookie-Banner.</li>
       <li>Darstellung bei 320 Pixel Breite, bei 200 Prozent Vergrößerung und bei erhöhtem Zeilen-, Buchstaben- und Wortabstand, jeweils ohne Verlust von Inhalt.</li>
       <li>Berechnung der Kontraste von Text, Bedienelementen und Fokusrahmen im hellen und im dunklen Farbschema.</li>
       <li>Prüfung von Überschriftenstruktur, Beschriftungen, Fehlermeldungen und Seitentiteln im Quelltext.</li>
     </ul>
+    <p>Nach einer Prüfung aller Seiten mit dem Prüfwerkzeug WAVE wurden keine Barrierefreiheitsfehler gefunden.</p>
     <h2>Barriere melden</h2>
-    <p>Wenn Sie eine Barriere finden oder Inhalte in einer anderen Form brauchen, schreiben Sie an <a href="mailto:barrierefreiheit@biomirror.at">barrierefreiheit@biomirror.at</a>. Wir prüfen jede Meldung und beheben gemeldete Barrieren.</p>
+    <p>Wenn Sie eine Barriere finden oder Inhalte in einer anderen Form brauchen, schreiben Sie an <a href="mailto:barrierefreiheit@biomirror.at">barrierefreiheit@biomirror.at</a>. Wir prüfen jede Meldung und beheben gemeldete Barrieren. Auf Wunsch erklären wir Ihnen Details auch mündlich, telefonisch unter +43 1 000 00 00.</p>
     <h2>Durchsetzungsverfahren</h2>
-    <p>Wenn Sie mit unserer Antwort nicht zufrieden sind, können Sie sich an das Sozialministeriumservice wenden. Es ist die zuständige Marktüberwachungsbehörde (<a href="https://www.sozialministeriumservice.at">www.sozialministeriumservice.at</a>). Dort können Sie außerdem ein Schlichtungsverfahren nach dem Bundes-Behindertengleichstellungsgesetz beantragen.</p>
+    <p>Sind Sie mit der Antwort auf Ihre Meldung über die oben genannte Kontaktmöglichkeit nicht zufrieden, können Sie sich mit einer Beschwerde an das Sozialministeriumservice wenden. Die zuständige Marktüberwachungsbehörde ist das Sozialministeriumservice (<a href="https://www.sozialministeriumservice.at">www.sozialministeriumservice.at</a>). Eine Beschwerde ist auch ohne vorherige Meldung bei uns möglich. Beim Sozialministeriumservice können Sie außerdem ein Schlichtungsverfahren nach dem Bundes-Behindertengleichstellungsgesetz beantragen.</p>
   </div></section>
 </div>
 
 <div class="view pg" id="v-nachweise" hidden>
-  <div class="wrap pagehead"><h1>Medien- und Lizenznachweis</h1><p>Alle Medien dieser Website mit Urheber, Lizenz und Nutzungsrechten.</p></div>
+  <div class="wrap pagehead"><h1>Medien- und Lizenznachweis</h1></div>
   <section aria-labelledby="h-n-med"><div class="wrap doc">
     <h2 id="h-n-med">Medien</h2>
     <div class="tw" tabindex="0" role="region" aria-label="Tabelle der Medien"><table class="tbl" style="min-width:52rem">
@@ -750,7 +766,8 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
       <tr><th scope="row">Texte</th><td>gesamte Website</td><td>Texte von Mitarbeitenden der BioMirror GmbH</td><td>Alle Werknutzungsrechte bei BioMirror, keine Fremdrechte.</td></tr>
       </tbody></table></div>
     <h2>Gewährleistete Verwertungsrechte</h2>
-    <p>Für Bilder, Videos, Ton und Texte brauchen wir das Recht, sie zu vervielfältigen, zu verbreiten und im Internet öffentlich zugänglich zu machen. Bei Werken unserer Mitarbeitenden liegen diese Rechte bei uns. Bei den Pixabay-Videos folgen sie aus der Pixabay Content License. Sie erlaubt die kostenlose, auch kommerzielle Nutzung und Bearbeitung ohne Pflicht zur Namensnennung. Einige Videos zeigen erkennbare Personen bei der Arbeit. Deren Recht am eigenen Bild beachten wir so: Wir verwenden die Videos nur als stummen Hintergrund, ohne Namen und ohne Bezug zu einer bestimmten Person, und nicht in herabsetzender oder irreführender Weise.</p>
+    <p>Logo, Symbole, Klangmarke und Texte wurden von unseren Mitarbeitenden erstellt. Die Werknutzungsrechte daran haben sie uns in ihren Dienstverträgen eingeräumt. Alle Videos stammen von Pixabay und stehen unter der Pixabay Content License. Diese erlaubt die kostenlose, auch kommerzielle Nutzung und Bearbeitung ohne Namensnennung. Die Schrift ist die Systemschrift des jeweiligen Geräts und mit dem Betriebssystem lizenziert. Eine Schriftdatei binden wir nicht ein.</p>
+    <p>Einige Videos zeigen erkennbare Personen bei der Arbeit. Wir verwenden diese Videos nur als stummen Hintergrund, ohne Namen und ohne Bezug zu einer bestimmten Person und nicht in herabsetzender oder irreführender Weise. Berechtigte Interessen der abgebildeten Personen werden dadurch nicht verletzt.</p>
   </div></section>
 </div>
 
@@ -780,10 +797,10 @@ footer .foot-links a,footer .foot-links button{display:inline-block;min-height:2
 <div class="cc" id="cc" role="region" aria-labelledby="cc-h" hidden>
   <div class="cc-in">
     <h2 id="cc-h" tabindex="-1">Ihre Cookie-Auswahl</h2>
-    <p>Wir speichern Daten auf Ihrem Gerät. Notwendige Speicherung ist immer aktiv, weil wir sonst Ihre Auswahl nicht merken könnten. Dafür brauchen wir keine Einwilligung. Die Reichweitenmessung setzen wir nur mit Ihrer Einwilligung ein.</p>
-    <p>Ihre Einwilligung ist freiwillig. Sie können sie jederzeit unter „Cookie-Einstellungen“ in der Fußzeile widerrufen. Details stehen in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+    <p>Wir verwenden Cookies. Das notwendige Cookie ist immer aktiv, da wir Ihre Auswahl sonst nicht speichern könnten. Dafür ist keine Einwilligung erforderlich. Die Reichweitenmessung setzen wir nur mit Ihrer Einwilligung ein.</p>
+    <p>Ihre Einwilligung ist freiwillig und kann jederzeit unter „Cookie-Einstellungen“ in der Fußzeile widerrufen werden. Weitere Informationen finden Sie in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
     <div class="cc-set" id="cc-set" hidden>
-      <label><input type="checkbox" checked disabled><span>Notwendig<small>Speichert Ihre Cookie-Auswahl im Local Storage. Immer aktiv.</small></span></label>
+      <label><input type="checkbox" checked disabled><span>Notwendig<small>Speichert Ihre Cookie-Auswahl in einem Cookie. Immer aktiv.</small></span></label>
       <label><input type="checkbox" id="cc-stats"><span>Reichweitenmessung<small>Zählt Seitenaufrufe, ohne IP-Adresse und ohne Kennung.</small></span></label>
     </div>
     <div class="cc-btns">
@@ -850,7 +867,7 @@ function route(){
     vids.forEach(v=>{if(!paused&&vis.has(v)){const p=v.play();if(p)p.catch(()=>{})}else v.pause()});
     btn.setAttribute("aria-pressed",paused);
     document.getElementById("pause-t").textContent=paused?"Videos abspielen":"Videos anhalten";btn.title=paused?"Hintergrundvideos abspielen":"Hintergrundvideos anhalten";
-    document.getElementById("ic-pause").hidden=paused;document.getElementById("ic-play").hidden=!paused;
+    document.getElementById("ic-pause").toggleAttribute("hidden",paused);document.getElementById("ic-play").toggleAttribute("hidden",!paused);
   }
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});apply()},{threshold:.15});
@@ -908,13 +925,18 @@ function bmForm(id,okId){
     cfg=document.getElementById("cc-cfg"),save=document.getElementById("cc-save"),
     cs=document.getElementById("cc-stats");
   let state=null,opener=null;
-  try{const s=JSON.parse(localStorage.getItem(K));if(s&&typeof s.stats==="boolean")state=s}catch(e){}
+  const sec=location.protocol==="https:"?"; Secure":"";
+  function getC(n){const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null}
+  function setC(n,v,age){document.cookie=n+"="+encodeURIComponent(v)+(age?"; max-age="+age:"")+"; SameSite=Lax"+sec}
+  function delC(n){document.cookie=n+"=; max-age=0; SameSite=Lax"+sec}
+  try{localStorage.removeItem(K);localStorage.removeItem("bm-stats")}catch(e){}   // Einträge früherer Versionen entfernen
+  try{const s=JSON.parse(getC(K));if(s&&typeof s.stats==="boolean")state=s}catch(e){}
   function store(stats){
     state={t:Date.now(),v:2,stats:!!stats};   // Zeitstempel dient als Nachweis der Einwilligung
-    try{localStorage.setItem(K,JSON.stringify(state))}catch(e){}
-    if(!stats){try{localStorage.removeItem("bm-stats")}catch(e){}}          // Widerruf: lokale Zähler löschen
+    setC(K,JSON.stringify(state),31536000);   // 12 Monate, danach wird neu gefragt
+    if(!stats)delC("bm-stats");                // Widerruf: Zähler-Cookie sofort löschen
     box.hidden=true;
-    document.getElementById("route-live").textContent=stats?"Cookie-Auswahl gespeichert":"Nur notwendige Speicherung gewählt";
+    document.getElementById("route-live").textContent=stats?"Cookie-Auswahl gespeichert":"Nur notwendige Cookies gewählt";
     if(opener){opener.focus();opener=null}
   }
   function open(fromBtn){
@@ -931,7 +953,7 @@ function bmForm(id,okId){
   document.addEventListener("click",e=>{if(e.target.closest("[data-cc-open]")){e.preventDefault();open(true)}});
   window.bmTrack=function(h){ // gemockt: zählt nur lokal, sendet nichts
     if(!(state&&state.stats))return;
-    try{const c=JSON.parse(localStorage.getItem("bm-stats")||"{}");c[h]=(c[h]||0)+1;localStorage.setItem("bm-stats",JSON.stringify(c))}catch(e){}
+    try{const c=JSON.parse(getC("bm-stats")||"{}");c[h]=(c[h]||0)+1;setC("bm-stats",JSON.stringify(c))}catch(e){}   // Sitzungscookie
   };
   // Fokus darf nie hinter dem Banner verschwinden (WCAG 2.2, 2.4.11): Platz unten reservieren, solange er offen ist
   function sync(){const h=box.hidden?0:box.offsetHeight;document.documentElement.style.scrollPaddingBottom=h?h+"px":"";document.body.style.paddingBottom=h?h+"px":""}
@@ -939,6 +961,17 @@ function bmForm(id,okId){
   addEventListener("resize",sync);
   if(!state)open(false);
   sync();
+})();
+
+// Farbschema-Schalter: ohne Auswahl gilt die Geräteeinstellung; die Auswahl wird nicht gespeichert
+(function(){
+  const b=document.getElementById("theme"),r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+  if(!b)return;
+  const isDark=()=>r.dataset.theme?r.dataset.theme==="dark":mq.matches;
+  const upd=()=>{const d=isDark();document.getElementById("theme-t").textContent=d?"Lightmode":"Darkmode";document.getElementById("ic-moon").toggleAttribute("hidden",d);document.getElementById("ic-sun").toggleAttribute("hidden",!d)};
+  b.addEventListener("click",()=>{r.dataset.theme=isDark()?"light":"dark";upd()});
+  if(mq.addEventListener)mq.addEventListener("change",upd);else if(mq.addListener)mq.addListener(upd);
+  upd();
 })();
 
 addEventListener("hashchange",route);route();
